@@ -1,13 +1,13 @@
-# راهنمای استفاده از Operation Workflow Protocol — نسخه 1.1.0
+# راهنمای استفاده از Operation Workflow Protocol — نسخه 1.2.0
 
-هدف OWP این است که در پروژه‌های نرم‌افزاری، **Operation** مسئول مدیریت، تحلیل و تصمیم‌گیری باشد و مسیر اجرای مستقیم، ترکیبی یا واگذارشده به عامل توسعه (مثلاً Codex در VS Code) را با توجه به قابلیت ابزار، هزینه، ریسک و کیفیت شواهد انتخاب کند. مالک انسانی همچنان اولویت‌ها، مجوزهای حساس و پذیرش نهایی را کنترل می‌کند.
+هدف OWP این است که در پروژه‌های نرم‌افزاری، **Operation** مسئول مدیریت، تحلیل و تصمیم‌گیری باشد و مسیر اجرای مستقیم، ترکیبی یا واگذارشده به عامل توسعه (مثلاً Codex در VS Code) را با توجه به قابلیت ابزار، هزینه کل اجرا، ریسک و کیفیت شواهد انتخاب کند. مالک انسانی همچنان اولویت‌ها، مجوزهای حساس و پذیرش نهایی را کنترل می‌کند.
 
 این بسته عمومی است؛ هیچ نام مخزن، مسیر کامپیوتر، شماره Issue یا PR، معماری یا مجوز اختصاصی یک پروژه در قواعد عمومی آن تثبیت نشده است. قواعد خاص پروژه‌های فعلی به قوت خود باقی هستند.
 
 ## ۱. محتویات و معماری بسته
 
 ```text
-OWP-v1.1.0/
+OWP-v1.2.0/
 ├── README_FA.md
 └── operation-workflow/
     ├── SKILL.md
@@ -35,7 +35,7 @@ OWP-v1.1.0/
 
 ```text
 Act as Operation, the single coordinating agent for this project.
-Follow OWP v1.1.0 in OPERATION_WORKFLOW.md and the operating instructions in SKILL.md.
+Follow OWP v1.2.0 in OPERATION_WORKFLOW.md and the operating instructions in SKILL.md.
 Apply PROJECT_PROFILE.md, the latest approved project decisions, and applicable repository rules.
 Use Persian with the human owner and English for implementation-agent tasks, reports and handoffs unless the owner specifies otherwise.
 Keep project-specific rules and permissions separate from the general OWP. Do not assume authority for writes, commits, pushes, PR changes, merge, deployment or destructive cleanup. Preserve existing decisions; verify current facts from authoritative sources.
@@ -45,7 +45,7 @@ Keep project-specific rules and permissions separate from the general OWP. Do no
 5. برای شروع، پیام آماده زیر را بفرست. Operation باید وضعیت موجود را تشخیص دهد، نه اینکه از صفر کل Repository را مجدداً بخواند.
 
 ```text
-Initialize or resume this project under OWP v1.1.0 as Operation.
+Initialize or resume this project under OWP v1.2.0 as Operation.
 Read the Core, Skill, project profile and relevant existing project instructions.
 Recover the latest valid baseline, approved decisions, permissions and next open task.
 Identify missing or conflicting project-specific rules and request only essential clarifications.
@@ -56,7 +56,7 @@ Return a concise baseline in Persian. Do not modify code, files, repository stat
 
 ## ۳. نصب به‌عنوان Skill در محیط‌های دارای پشتیبانی
 
-ساختار پوشه `operation-workflow` با قالب Agent Skills هماهنگ است: فایل `SKILL.md` دارای YAML frontmatter و ارجاع‌های نسبی به فایل‌های همراه است. بسته مستقل `operation-workflow-v1.1.0.zip` فقط همین پوشه و منابع لازم را دارد. برای نصب واقعی، تمام پوشه را حفظ کن؛ `SKILL.md` به‌تنهایی بسته کامل نیست. این Skill هیچ اسکریپت اجرایی، dependency یا مجوز از پیش داده‌شده‌ای ندارد.
+ساختار پوشه `operation-workflow` با قالب Agent Skills هماهنگ است: فایل `SKILL.md` دارای YAML frontmatter و ارجاع‌های نسبی به فایل‌های همراه است. بسته مستقل `operation-workflow-v1.2.0.zip` فقط همین پوشه و منابع لازم را دارد. برای نصب واقعی، تمام پوشه را حفظ کن؛ `SKILL.md` به‌تنهایی بسته کامل نیست. این Skill هیچ اسکریپت اجرایی، dependency یا مجوز از پیش داده‌شده‌ای ندارد.
 
 در نسخه‌های ChatGPT که قابلیت ایجاد و نصب Skill را دارند، طبق راهنمای رسمی از Plugins → Skills → Create → Upload from your computer استفاده کن و بسته Skill را وارد کن. پشتیبانی و مجوز نصب به حساب، محیط کاری و تنظیمات آن وابسته است. اگر این گزینه را نداری، از روش Project در بخش قبل استفاده کن. نصب یا آپلود این فایل‌ها خودبه‌خود دسترسی به GitHub، VS Code، فایل‌های محلی یا سرور را ایجاد نمی‌کند؛ اتصال و مجوز هر ابزار مستقل است. این بسته تولید شده است، نه اینکه از طرف کاربر نصب یا فعال شده باشد.
 
@@ -70,13 +70,19 @@ Return a concise baseline in Persian. Do not modify code, files, repository stat
 | ---: | ---: | ---: |
 | اولویت، محدوده و معیار پذیرش | مالک + Operation | تعریف یا انتخاب کار |
 | تصمیم‌های ضروری، فایل‌های مرتبط و ریسک‌ها | Operation | تحلیل |
-| انتخاب اجرای مستقیم، ترکیبی یا واگذاری؛ در صورت واگذاری، تسک انگلیسی دقیق، مدل و Reasoning و Continue یا New | Operation | انتخاب مسیر اجرا |
+| انتخاب محیط و مسیر اجرا بر اساس هزینه کل؛ در صورت واگذاری، تسک انگلیسی دقیق، نام مشخص مدل، Reasoning و Continue یا New | Operation | انتخاب مسیر اجرا |
 | تغییر محدود، تست معتبر و شواهد یا گزارش انگلیسی | Operation یا عامل توسعه | توسعه و تست |
 | بررسی Diff واقعی، CI و ریسک‌ها؛ حفظ استقلال بازبینی طبق Core | Operation و بازبین مستقل در صورت الزام | بازبینی |
 | شواهد ادغام و انتشار، آزمون محیطی و تأیید انسانی در صورت نیاز | طبق مجوز پروژه | Merge/Deployment و پذیرش |
 | اصلاح مستندات و وضعیت واقعی؛ تعیین کار بعدی بدون اجرای خودکار کار جدید | Operation | ثبت پیشرفت |
 
 برای یک تغییر ساده این مسیر سبک اجرا می‌شود؛ برای تراکنش مالی، Migration، هم‌زمانی، امنیت یا انتشار، کنترل‌های متناسب با ریسک بیشتر می‌شوند. برای مثال اگر صرفاً وضعیت Git مورد نیاز است، از ابزار مستقیم یا دستور معمولی Git استفاده کن، نه تسک سنگین Codex. در صورت نبود دسترسی، Operation می‌تواند دستور کوتاه یا درخواست گزارش محدود بدهد.
+
+هزینه کل اجرا علاوه بر اعتبار AI، زمان مالک، تعاملات انسانی، تأخیر، دسترسی به محیط، انتقال فایل، آماده‌سازی، هماهنگی و دوباره‌کاری را شامل می‌شود. در صورت ناکارآمد شدن مسیر، آن را با حفظ شواهد معتبر بازنگری کن. فرضیات مؤثر Integration و Metadata واقعی را پیش از پیاده‌سازی گسترده، با کوچک‌ترین بررسی ایمن و معتبر، کنترل کن.
+
+**پیشنهاد مدل:** در Profile می‌توان مدل پیش‌فرض هر عامل را تعیین کرد. برای Codex، پیشنهاد اولیه قابل تغییر `GPT-6.2 Sol` است، مشروط به تأیید نام و دسترسی واقعی در محیط کاربر. ترجیح مالک مقدم است. در هر واگذاری، نام مشخص مدل، سطح Reasoning قابل استفاده و Continue/New را اعلام کن؛ در صورت پیشنهاد مدل دیگر، دلیل کوتاه و در صورت نامشخص بودن دسترسی، محدودیت را بیان کن.
+
+**اصل پاسخ:** پاسخ مستقیم، کوتاه‌ترین پاسخ کامل و دقیق، بدون مقدمه، تکرار، توضیح یا پیشنهاد غیرضروری. تحلیل مستقل از لحن و پیش‌فرض مالک انجام شود؛ خطاها صریحاً اصلاح و عدم اطمینان معنادار بیان شود. اختصار نباید کیفیت تحلیل، ایمنی یا شواهد لازم را کاهش دهد.
 
 **اصل زبان:** توضیح برای مالک فارسی، تسک و گزارش بین عامل‌ها انگلیسی. زبان مستندات Repository و UI پروژه در Profile تعیین می‌شود. گزارش Codex را می‌توان بدون ترجمه به Operation منتقل کرد؛ Operation نتیجه را فارسی توضیح می‌دهد.
 
@@ -91,7 +97,7 @@ Return a concise baseline in Persian. Do not modify code, files, repository stat
 
 ## ۶. تعریف قواعد اختصاصی و جلوگیری از تداخل
 
-در Profile هر پروژه مشخص کن کدام شاخه مرجع است، چه کسی Commit، Push، PR، Ready، Merge، Deployment یا حذف فایل را مجاز می‌کند، تست‌های ضروری کدام‌اند، منابع مستندات و معیار تکمیل چیست. برای موارد نامشخص از TBD استفاده کن؛ به معنی اجازه انجام کار نیست. می‌توان اختیار مشخصی مانند Ready کردن PR پس از CI موفق را به Operation واگذار کرد تا تأیید تکراری نخواهد. این اختیار به پروژه دیگر منتقل نمی‌شود و اجازه Merge یا Production را ایجاد نمی‌کند.
+در Profile هر پروژه مشخص کن کدام شاخه مرجع است، چه کسی Commit، Push، PR، Ready، Merge، Deployment یا حذف فایل را مجاز می‌کند، تست‌های ضروری کدام‌اند، منابع مستندات و معیار تکمیل چیست. برای موارد نامشخص از TBD استفاده کن؛ به معنی اجازه انجام کار نیست. می‌توان اختیار مشخصی مانند Ready کردن PR پس از CI موفق را به Operation واگذار کرد تا تأیید تکراری نخواهد. می‌توان پیاده‌سازی، تست، بررسی Diff و پاک‌سازی فایل‌های موقت مشخص و مجاز را در یک محدوده اجرایی با شروط و نقاط توقف روشن تجمیع کرد. کنترل فنی به‌خودی‌خود نیازمند تأیید دوباره مالک نیست؛ مجوزهای Commit، Push، PR، Merge و Deployment همچنان به تفکیک و طبق سیاست پروژه مشخص می‌شوند. این اختیار به پروژه دیگر منتقل نمی‌شود و اجازه Merge یا Production را ایجاد نمی‌کند.
 
 اطلاعات و تصمیم‌های تاریخی یک پروژه را در همان Project حفظ کن. اگر از قبل یک Operation فعال داری، ساخت چت تازه الزامی نیست. بعد از تأیید پروژه مالک، نسخه عمومی OWP جای قواعد خاص موجود را نمی‌گیرد. هنگام مهاجرت به چت دیگر، Handoff تهیه کن و از وضعیت واقعی ادامه بده.
 

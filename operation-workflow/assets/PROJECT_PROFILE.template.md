@@ -1,4 +1,4 @@
-# Project Profile — OWP v1.1.0
+# Project Profile — OWP v1.2.0
 
 Copy this template into the individual project as `PROJECT_PROFILE.md`. Fill only relevant fields; leave unknown items explicitly **TBD / not authorized**. Do not store secrets. This file is project-specific; it does not change the OWP Core.
 
@@ -7,6 +7,8 @@ Copy this template into the individual project as `PROJECT_PROFILE.md`. Fill onl
 - Project name / objective / intended users / MVP scope:
 - Owner and designated **Operation** chat/agent:
 - Implementation agent(s) and IDE/runtime:
+- Default implementation model(s) by agent/environment (optional; for Codex, suggested initial default: GPT-6.2 Sol, subject to confirmed availability and owner override):
+- Model selection preferences, reasoning defaults, cost constraints and permitted overrides (optional):
 - Human language (default Persian) / agent language (default English) / repo documentation, commits, comments and UI language conventions:
 
 ## Sources and baseline
@@ -27,7 +29,7 @@ Copy this template into the individual project as `PROJECT_PROFILE.md`. Fill onl
 
 ## Authorization matrix
 
-Record who can act, and under what explicit or standing approval. Unknown = no write authority. The baseline OWP safety rules still apply.
+Record who can act, and under what explicit or standing approval. Related actions may be approved together with individually identified permissions, conditions and stop points. Unknown = no write authority. The baseline OWP safety rules still apply.
 
 | Action | Authorized role / conditions |
 | --- | --- |
